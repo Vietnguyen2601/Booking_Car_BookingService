@@ -1,0 +1,85 @@
+openapi: 3.0.1
+info:
+  title: Car Booking
+  description: A simple API to demonstrate booking service.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+    description: Local server
+
+paths:
+  "/v1/bookings/create":
+    post:
+      summary: Register a new user
+      tags:
+        - Account
+      operationId: registerAccount
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookingRequest'
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingResponse'
+
+components:
+  schemas:
+    BookingRequest:
+      type: object
+      properties:
+        customerId:
+          type: number
+          example: 1
+        vehicleType:
+          type: string
+          example: Car
+        pickupLocation:
+          type: string
+          example: 456 Elm St, Springfield
+        dropOffLocation:
+          type: string
+          example: 123 Main St, Springfield
+        paymentMethod:
+          type: string
+          example: Momo
+        startLatitude:
+          type: number
+          format: double
+          example: 37.7749
+        startLongitude:
+          type: number
+          format: double
+          example: -122.4194
+
+    BookingResponse:
+        type: object
+        properties:
+          bookingId:
+            type: number
+            example: 101
+          pickupLocation:
+            type: string
+            example: 456 Elm St, Springfield
+          dropOffLocation:
+            type: string
+            example: 123 Main St, Springfield
+          driverName:
+            type: string
+            example: John Doe
+          driverRating:
+            type: number
+            format: float
+            example: 4.8
+          licenseNumber:
+            type: string
+            example: XYZ1234
+          vehicleDescription:
+            type: string
+            example: White Toyota Camry
