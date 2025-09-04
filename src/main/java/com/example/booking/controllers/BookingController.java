@@ -11,16 +11,19 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/v1/bookings")
-@RequiredArgsConstructor
 @Slf4j
 public class BookingController {
 
     private final BookingService bookingService;
 
+    public BookingController(BookingService bookingService) {
+        this.bookingService = bookingService;
+    }
+
     @PostMapping("/create")
-    public ResponseEntity<BookingResponse> createBooking(@PathVariable Long id, @Valid @RequestBody BookingRequest bookingRequest) {
-        log.info("Creating booking for customer");
-        return ResponseEntity.ok(bookingService.createBooking(id, bookingRequest));
+    public ResponseEntity<BookingResponse> createBooking(@Valid @RequestBody BookingRequest bookingRequest) {
+//        log.info("Creating booking for customer");
+        return ResponseEntity.ok(bookingService.createBooking(bookingRequest));
     }
 
 }

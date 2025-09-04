@@ -5,5 +5,7 @@ import com.example.booking.dtos.response.BookingResponse;
 
 public interface BookingService {
 
-    BookingResponse createBooking(Long id ,BookingRequest bookingRequest);
+    BookingResponse createBooking(BookingRequest bookingRequest);
+
+
 }
