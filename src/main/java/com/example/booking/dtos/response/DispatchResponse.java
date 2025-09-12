@@ -1,80 +1,90 @@
 package com.example.booking.dtos.response;
 
+import com.example.booking.dtos.response.DTO.DriverDTO;
+import com.example.booking.dtos.response.DTO.VehicleDTO;
+import com.example.booking.enums.DispatchStatus;
+
 public class DispatchResponse {
+    private Long dispatchId;
 
-    private Long vehicleId;
+    private Double latitude;     // tọa độ điểm xuất phát (vĩ độ)
 
-    private Long driverId;
+    private Double longitude;
 
-    private String driverName;
+    private DispatchStatus status;
 
-    private float driverRating;
+    private DriverDTO driver;
 
-    private String licenseNumber;
+    private VehicleDTO vehicle;
 
-    private String vehicleDescription;
+    private String message;
 
-    // Constructor rỗng
     public DispatchResponse() {
     }
 
-    // Constructor đầy đủ
-    public DispatchResponse(Long vehicleId, Long driverId, String driverName, float driverRating,
-                            String licenseNumber, String vehicleDescription) {
-        this.vehicleId = vehicleId;
-        this.driverId = driverId;
-        this.driverName = driverName;
-        this.driverRating = driverRating;
-        this.licenseNumber = licenseNumber;
-        this.vehicleDescription = vehicleDescription;
+    public DispatchResponse(Long dispatchId, Double latitude, Double longitude, DispatchStatus status, DriverDTO driver, VehicleDTO vehicle, String message) {
+        this.dispatchId = dispatchId;
+        this.latitude = latitude;
+        this.longitude = longitude;
+        this.status = status;
+        this.driver = driver;
+        this.vehicle = vehicle;
+        this.message = message;
     }
 
-    // Getter và Setter
-    public Long getVehicleId() {
-        return vehicleId;
+    public Long getDispatchId() {
+        return dispatchId;
     }
 
-    public void setVehicleId(Long vehicleId) {
-        this.vehicleId = vehicleId;
+    public void setDispatchId(Long dispatchId) {
+        this.dispatchId = dispatchId;
     }
 
-    public Long getDriverId() {
-        return driverId;
+    public Double getLatitude() {
+        return latitude;
     }
 
-    public void setDriverId(Long driverId) {
-        this.driverId = driverId;
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
     }
 
-    public String getDriverName() {
-        return driverName;
+    public Double getLongitude() {
+        return longitude;
     }
 
-    public void setDriverName(String driverName) {
-        this.driverName = driverName;
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
     }
 
-    public float getDriverRating() {
-        return driverRating;
+    public DispatchStatus getStatus() {
+        return status;
     }
 
-    public void setDriverRating(float driverRating) {
-        this.driverRating = driverRating;
+    public void setStatus(DispatchStatus status) {
+        this.status = status;
     }
 
-    public String getLicenseNumber() {
-        return licenseNumber;
+    public DriverDTO getDriver() {
+        return driver;
     }
 
-    public void setLicenseNumber(String licenseNumber) {
-        this.licenseNumber = licenseNumber;
+    public void setDriver(DriverDTO driver) {
+        this.driver = driver;
     }
 
-    public String getVehicleDescription() {
-        return vehicleDescription;
+    public VehicleDTO getVehicle() {
+        return vehicle;
     }
 
-    public void setVehicleDescription(String vehicleDescription) {
-        this.vehicleDescription = vehicleDescription;
+    public void setVehicle(VehicleDTO vehicle) {
+        this.vehicle = vehicle;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
     }
 }

@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+import java.text.DecimalFormat;
 import java.time.LocalDateTime;
 
 @Entity(name = "booking")
@@ -14,11 +15,19 @@ public class Booking {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private Long bookingId;
 
-    private Long customerId;
+    private String customerId;
 
     private Long driverId;
 
     private Long vehicleId;
+
+    private Double startLatitude;
+
+    private Double startLongitude;
+
+    private Double endLatitude;
+
+    private Double endLongitude;
 
     private String pickupLocation;
 
@@ -39,13 +48,20 @@ public class Booking {
     }
 
     // Constructor đầy đủ tham số
-    public Booking(Long bookingId, Long customerId, Long driverId, Long vehicleId,
-                   String pickupLocation, String dropOffLocation, String bookingTime,
-                   BookingStatus status, Long paymentId, LocalDateTime createdAt, Long cancellationId) {
+    public Booking(Long bookingId, String customerId, Long driverId, Long vehicleId,
+                   Double startLatitude, Double startLongitude,
+                   Double endLatitude, Double endLongitude,
+                   String pickupLocation, String dropOffLocation,
+                   String bookingTime, BookingStatus status,
+                   Long paymentId, LocalDateTime createdAt, Long cancellationId) {
         this.bookingId = bookingId;
         this.customerId = customerId;
         this.driverId = driverId;
         this.vehicleId = vehicleId;
+        this.startLatitude = startLatitude;
+        this.startLongitude = startLongitude;
+        this.endLatitude = endLatitude;
+        this.endLongitude = endLongitude;
         this.pickupLocation = pickupLocation;
         this.dropOffLocation = dropOffLocation;
         this.bookingTime = bookingTime;
@@ -64,11 +80,11 @@ public class Booking {
         this.bookingId = bookingId;
     }
 
-    public Long getCustomerId() {
+    public String getCustomerId() {
         return customerId;
     }
 
-    public void setCustomerId(Long customerId) {
+    public void setCustomerId(String customerId) {
         this.customerId = customerId;
     }
 
@@ -142,5 +158,11 @@ public class Booking {
 
     public void setCancellationId(Long cancellationId) {
         this.cancellationId = cancellationId;
+    }
+
+    // Hàm định dạng ID
+    public static String formatBookingId(Long sequenceValue) {
+        DecimalFormat decimalFormat = new DecimalFormat("B000");
+        return decimalFormat.format(sequenceValue);
     }
 }

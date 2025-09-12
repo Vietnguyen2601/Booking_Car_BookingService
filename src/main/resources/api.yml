@@ -5,81 +5,113 @@ info:
   version: 1.0.0
 
 servers:
-  - url: http://localhost:8080
-    description: Local server
+  - url: http://localhost:8080/api/v1
+    description: Local development server
 
 paths:
-  "/v1/bookings/create":
+  /bookings/create/{id}:
     post:
-      summary: Register a new user
+      summary: Create a new booking for customer
       tags:
-        - Account
-      operationId: registerAccount
+        - Booking
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: Customer ID
       requestBody:
         required: true
+        description: Booking request payload
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/BookingRequest'
       responses:
         '201':
-          description: User registered successfully
+          description: Booking created successfully
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/BookingResponse'
+
+  /bookings/{id}:
+    get:
+      summary: Get booking by ID
+      tags:
+        - Booking
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: Booking ID
+      responses:
+        '200':
+          description: Booking details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookingResponse'
+        '404':
+          description: Booking not found
+
+  /bookings:
+    get:
+      summary: Get all bookings
+      tags:
+        - Booking
+      responses:
+        '200':
+          description: List of bookings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/BookingResponse'
 
 components:
   schemas:
     BookingRequest:
       type: object
       properties:
-        customerId:
-          type: number
-          example: 1
-        vehicleType:
-          type: string
-          example: Car
         pickupLocation:
           type: string
-          example: 456 Elm St, Springfield
         dropOffLocation:
           type: string
-          example: 123 Main St, Springfield
+        vehicleType:
+          type: string
         paymentMethod:
           type: string
-          example: Momo
-        startLatitude:
-          type: number
-          format: double
-          example: 37.7749
-        startLongitude:
-          type: number
-          format: double
-          example: -122.4194
+      required:
+        - pickupLocation
+        - dropOffLocation
+        - vehicleType
+        - paymentMethod
 
     BookingResponse:
-        type: object
-        properties:
-          bookingId:
-            type: number
-            example: 101
-          pickupLocation:
-            type: string
-            example: 456 Elm St, Springfield
-          dropOffLocation:
-            type: string
-            example: 123 Main St, Springfield
-          driverName:
-            type: string
-            example: John Doe
-          driverRating:
-            type: number
-            format: float
-            example: 4.8
-          licenseNumber:
-            type: string
-            example: XYZ1234
-          vehicleDescription:
-            type: string
-            example: White Toyota Camry
+      type: object
+      properties:
+        id:
+          type: integer
+        pickupLocation:
+          type: string
+        dropOffLocation:
+          type: string
+        vehicleType:
+          type: string
+        paymentMethod:
+          type: string
+        status:
+          $ref: '#/components/schemas/BookingStatus'
+
+    BookingStatus:
+      type: string
+      enum:
+        - PENDING
+        - CONFIRMED
+        - CANCELLED
+        - COMPLETED
