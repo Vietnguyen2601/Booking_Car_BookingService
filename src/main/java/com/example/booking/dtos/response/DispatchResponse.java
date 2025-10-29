@@ -1,7 +1,7 @@
 package com.example.booking.dtos.response;
 
-import com.example.booking.dtos.response.DTO.DriverDTO;
-import com.example.booking.dtos.response.DTO.VehicleDTO;
+import com.example.booking.dtos.response.valueobject.DriverDTO;
+import com.example.booking.dtos.response.valueobject.VehicleDTO;
 import com.example.booking.enums.DispatchStatus;
 
 public class DispatchResponse {

@@ -1,7 +1,10 @@
 package com.example.booking.entities;
 
 import com.example.booking.enums.BookingStatus;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -35,6 +38,7 @@ public class Booking {
 
     private String  bookingTime;
 
+    @Enumerated(EnumType.STRING)
     private BookingStatus status;
 
     private Long paymentId;
@@ -42,6 +46,8 @@ public class Booking {
     private LocalDateTime createdAt;
 
     private Long cancellationId;
+
+    private LocalDateTime scheduledTime;
 
     // Constructor mặc định
     public Booking() {
@@ -53,7 +59,8 @@ public class Booking {
                    Double endLatitude, Double endLongitude,
                    String pickupLocation, String dropOffLocation,
                    String bookingTime, BookingStatus status,
-                   Long paymentId, LocalDateTime createdAt, Long cancellationId) {
+                   Long paymentId, LocalDateTime createdAt, Long cancellationId,
+                   LocalDateTime scheduledTime) {
         this.bookingId = bookingId;
         this.customerId = customerId;
         this.driverId = driverId;
@@ -69,6 +76,7 @@ public class Booking {
         this.paymentId = paymentId;
         this.createdAt = createdAt;
         this.cancellationId = cancellationId;
+        this.scheduledTime = scheduledTime;
     }
 
     // Getter & Setter
@@ -158,6 +166,46 @@ public class Booking {
 
     public void setCancellationId(Long cancellationId) {
         this.cancellationId = cancellationId;
+    }
+
+    public Double getStartLatitude() {
+        return startLatitude;
+    }
+
+    public void setStartLatitude(Double startLatitude) {
+        this.startLatitude = startLatitude;
+    }
+
+    public Double getStartLongitude() {
+        return startLongitude;
+    }
+
+    public void setStartLongitude(Double startLongitude) {
+        this.startLongitude = startLongitude;
+    }
+
+    public Double getEndLatitude() {
+        return endLatitude;
+    }
+
+    public void setEndLatitude(Double endLatitude) {
+        this.endLatitude = endLatitude;
+    }
+
+    public Double getEndLongitude() {
+        return endLongitude;
+    }
+
+    public void setEndLongitude(Double endLongitude) {
+        this.endLongitude = endLongitude;
+    }
+
+    public LocalDateTime getScheduledTime() {
+        return scheduledTime;
+    }
+
+    public void setScheduledTime(LocalDateTime scheduledTime) {
+        this.scheduledTime = scheduledTime;
     }
 
     // Hàm định dạng ID

@@ -1,4 +1,4 @@
-package com.example.booking.dtos.response.DTO;
+package com.example.booking.dtos.response.valueobject;
 
 public class DriverDTO {
     private long driverId;

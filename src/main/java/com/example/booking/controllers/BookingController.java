@@ -1,8 +1,11 @@
 package com.example.booking.controllers;
 
 import com.example.booking.dtos.requests.BookingRequest;
+import com.example.booking.dtos.requests.BookingTimeRequest;
+import com.example.booking.dtos.requests.CancelBookingRequest;
 import com.example.booking.dtos.response.BookingResponse;
 import com.example.booking.entities.Booking;
+import com.example.booking.enums.BookingStatus;
 import com.example.booking.services.BookingService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -37,10 +40,14 @@ public class BookingController {
     }
 
     @PostMapping("/cancelBooking")
-    public ResponseEntity<String> cancelBooking(@RequestParam String bookingId) {
-        return ResponseEntity.ok(bookingService.cancelBooking(bookingId));
+    public ResponseEntity<String> cancelBooking(@RequestBody CancelBookingRequest cancelBookingRequest) {
+        return ResponseEntity.ok(bookingService.cancelBooking(cancelBookingRequest));
     }
 
     //Hold xe
-
+    @PostMapping("/schedule")
+    public ResponseEntity<Booking> createScheduledBooking(@RequestBody BookingTimeRequest request) {
+        Booking booking = bookingService.createScheduledBooking(request);
+        return ResponseEntity.ok(booking);
+    }
 }

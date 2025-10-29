@@ -1,25 +1,42 @@
 package com.example.booking.dtos.requests;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 public class BookingRequest {
 
+    @NotBlank(message = "{booking.userId.required}")  // Không để trống
     private String userId;
 
+    @NotNull(message = "{booking.startLatitude.required}")
+    @Min(value = -90, message = "{booking.latitude.invalid}")  // Tọa độ hợp lệ
     private Double startLatitude;
 
+    @NotNull(message = "{booking.startLongitude.required}")
+    @Min(value = -180, message = "{booking.longitude.invalid}")
     private Double startLongitude;
 
+    @NotNull(message = "{booking.endLatitude.required}")
+    @Min(value = -90, message = "{booking.latitude.invalid}")
     private Double endLatitude;
 
+    @NotNull(message = "{booking.endLongitude.required}")
+    @Min(value = -180, message = "{booking.longitude.invalid}")
     private Double endLongitude;
 
+    @NotBlank(message = "{booking.pickupLocation.required}")
     private String pickupLocation;
 
+    @NotBlank(message = "{booking.dropOffLocation.required}")
     private String dropOffLocation;
 
+    @NotNull(message = "{booking.vehicleType.required}")
+    @Min(value = 1, message = "{booking.vehicleType.invalid}")
     private Long vehicleType;
 
+    @NotBlank(message = "{booking.paymentMethod.required}")
     private String paymentMethod;
 
     public BookingRequest() {

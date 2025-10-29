@@ -1,12 +1,12 @@
 package com.example.booking.dtos.requests;
 
-public class DispatchRequest {
-    private Long bookingId;
-    private Long vehicleType;
-    private Double startLatitude;     // tọa độ điểm xuất phát (vĩ độ)
-    private Double startLongitude;
-    private Double endLatitude;     // tọa độ điểm kết thúc (vĩ độ)
-    private Double endLongitude;
+    public class DispatchRequest {
+        private Long bookingId;
+        private Long vehicleType;
+        private Double startLatitude;     // tọa độ điểm xuất phát (vĩ độ)
+        private Double startLongitude;
+        private Double endLatitude;     // tọa độ điểm kết thúc (vĩ độ)
+        private Double endLongitude;
 
     public DispatchRequest() {
     }
